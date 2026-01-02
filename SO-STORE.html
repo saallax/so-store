@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SO-STORE | Qiimo Jaban & Adeeg Degdeg ah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .modal-active { display: flex !important; }
+        .hidden-page { display: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .product-card { transition: all 0.3s ease; }
+        .product-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <button onclick="showPage('home')" class="text-2xl font-black text-indigo-600 tracking-tighter italic">SO-STORE</button>
+            
+            <nav class="hidden md:flex space-x-6 text-sm font-bold text-gray-500">
+                <button onclick="showPage('home')" class="hover:text-indigo-600">HOYGA</button>
+                <button onclick="showPage('about')" class="hover:text-indigo-600">NAGU SAABSAN</button>
+                <button onclick="showPage('contact')" class="hover:text-indigo-600">NALA SOO XIDHIIDH</button>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <a href="https://wa.me/252672071738" target="_blank" class="p-2.5 bg-green-50 rounded-2xl text-green-600 transition hover:scale-105">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <button onclick="toggleCart()" class="relative p-2.5 bg-indigo-50 rounded-2xl text-indigo-600 transition hover:scale-105">
+                    <i class="fas fa-shopping-bag text-xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border-2 border-white">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page: Home -->
+    <section id="page-home">
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            
+            <!-- Promotion Banner -->
+            <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 rounded-[2.5rem] p-8 mb-10 text-white flex flex-col md:flex-row items-center justify-between shadow-2xl shadow-indigo-200">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <span class="bg-white/20 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block">Dalabka Maanta</span>
+                    <h2 class="text-4xl font-black mb-2 italic tracking-tighter">Qiimo-dhimis Weyn!</h2>
+                    <p class="text-indigo-100 opacity-90 font-medium">Xirmooyinka Internet-ka iyo Buugaagta ugu jaban.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-xl px-8 py-6 rounded-[2rem] border border-white/20 text-center">
+                    <p class="text-[10px] uppercase font-black tracking-[0.2em] mb-1 opacity-70">Internet Unlimited</p>
+                    <p class="text-3xl font-black italic">$0.50</p>
+                    <p class="text-[9px] font-bold opacity-60">Golis | Telesom | Solteco</p>
+                </div>
+            </div>
+
+            <!-- Company Categories -->
+            <div class="mb-10">
+                <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-5">Shirkadaha Isgaarsiinta</p>
+                <div class="flex space-x-5 overflow-x-auto pb-4 no-scrollbar">
+                    <div onclick="filterCategory('SOLTECO')" class="flex flex-col items-center shrink-0 cursor-pointer group">
+                        <div class="w-16 h-16 rounded-[1.8rem] bg-white border-2 border-transparent group-hover:border-purple-500 shadow-sm flex items-center justify-center text-purple-600 transition-all font-black text-xl">S</div>
+                        <span class="text-[10px] font-bold mt-2">Solteco</span>
+                    </div>
+                    <div onclick="filterCategory('GOLIS')" class="flex flex-col items-center shrink-0 cursor-pointer group">
+                        <div class="w-16 h-16 rounded-[1.8rem] bg-white border-2 border-transparent group-hover:border-blue-600 shadow-sm flex items-center justify-center text-blue-600 transition-all font-black text-xl">G</div>
+                        <span class="text-[10px] font-bold mt-2">Golis</span>
+                    </div>
+                    <div onclick="filterCategory('TELESOM')" class="flex flex-col items-center shrink-0 cursor-pointer group">
+                        <div class="w-16 h-16 rounded-[1.8rem] bg-white border-2 border-transparent group-hover:border-orange-500 shadow-sm flex items-center justify-center text-orange-500 transition-all font-black text-xl">T</div>
+                        <span class="text-[10px] font-bold mt-2">Telesom</span>
+                    </div>
+                    <div onclick="filterCategory('HORMUUD')" class="flex flex-col items-center shrink-0 cursor-pointer group">
+                        <div class="w-16 h-16 rounded-[1.8rem] bg-white border-2 border-transparent group-hover:border-green-600 shadow-sm flex items-center justify-center text-green-600 transition-all font-black text-xl">H</div>
+                        <span class="text-[10px] font-bold mt-2">Hormuud</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Scroll -->
+            <div class="flex space-x-3 overflow-x-auto pb-8 no-scrollbar">
+                <button onclick="filterMain('dhammaan')" class="px-6 py-2.5 bg-indigo-600 text-white rounded-full text-xs font-bold shadow-lg shadow-indigo-100 whitespace-nowrap">Dhammaan</button>
+                <button onclick="filterMain('unlimited')" class="px-6 py-2.5 bg-white border border-gray-200 rounded-full text-xs font-bold whitespace-nowrap hover:bg-gray-50">Unlimited Only</button>
+                <button onclick="filterCategory('BUUGTA')" class="px-6 py-2.5 bg-white border border-gray-200 rounded-full text-xs font-bold whitespace-nowrap hover:bg-gray-50">English Books</button>
+                <button onclick="filterCategory('MACMACAAN')" class="px-6 py-2.5 bg-white border border-gray-200 rounded-full text-xs font-bold whitespace-nowrap hover:bg-gray-50">Macmacaan</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
+                <!-- Products dynamically injected -->
+            </div>
+        </main>
+    </section>
+
+    <!-- Page: About -->
+    <section id="page-about" class="hidden-page py-16 px-4 max-w-3xl mx-auto text-center">
+        <h2 class="text-4xl font-black text-indigo-600 mb-6 tracking-tighter">Nagu Saabsan</h2>
+        <p class="text-gray-600 leading-relaxed mb-10 text-lg">SO-STORE waa dukaankaaga koowaad ee bixiya buugaagta tayada leh, macmacaanka, iyo xirmooyinka internet-ka shirkadaha Hormuud, Telesom, Golis, Somnet iyo Solteco.</p>
+        <div class="grid grid-cols-2 gap-6">
+            <div class="p-8 bg-white rounded-[2.5rem] border border-gray-100 shadow-sm">
+                <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-xl"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="font-black text-gray-800 mb-2">Aaminimo</h3>
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">In ka badan 5000 Macmiil</p>
+            </div>
+            <div class="p-8 bg-white rounded-[2.5rem] border border-gray-100 shadow-sm">
+                <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-xl"><i class="fas fa-bolt"></i></div>
+                <h3 class="font-black text-gray-800 mb-2">Degdeg</h3>
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Gudbin 10 Daqiiqo</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page: Contact -->
+    <section id="page-contact" class="hidden-page py-16 px-4 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-black text-indigo-600 mb-4 tracking-tighter">Nala Soo Xidhiidh</h2>
+            <p class="text-gray-500">Wixii su'aalo ama caawimo ah, fariin noo soo dir.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+            <!-- Contact Info -->
+            <div class="space-y-8">
+                <div class="flex items-center space-x-5 p-6 bg-white rounded-[2rem] border border-gray-100 shadow-sm">
+                    <div class="w-14 h-14 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center text-2xl">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">WhatsApp Number</p>
+                        <p class="text-lg font-black text-gray-800">0672071738</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-5 p-6 bg-white rounded-[2rem] border border-gray-100 shadow-sm">
+                    <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Email Address</p>
+                        <p class="text-lg font-black text-gray-800">abdisalamyuusufsaalaxsaallax@gmail.com</p>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/252672071738" target="_blank" class="block w-full bg-green-500 text-white py-5 rounded-[2rem] font-black text-center shadow-xl shadow-green-100 hover:bg-green-600 transition-all">
+                    <i class="fab fa-whatsapp mr-2"></i> TOOS NOOGU SOO QOR WHATSAPP
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-white p-8 rounded-[3rem] border border-gray-100 shadow-xl">
+                <form onsubmit="event.preventDefault(); alert('Fariintaada waa la diray! Waan ku soo jawaabi doonaa dhakhso.');" class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 px-2">Magacaaga</label>
+                        <input type="text" placeholder="Geli magacaaga" class="w-full p-4 bg-gray-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl outline-none transition-all font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 px-2">Mobile Number</label>
+                        <input type="tel" placeholder="Geli lambarkaaga" class="w-full p-4 bg-gray-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl outline-none transition-all font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 px-2">Fariintaada</label>
+                        <textarea rows="4" placeholder="Maxaan kaa caawinaa?" class="w-full p-4 bg-gray-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl outline-none transition-all font-bold"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-black shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition-all">DIR FARIINTA</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-500 z-[60] flex flex-col">
+        <div class="p-8 border-b flex justify-between items-center">
+            <h3 class="text-2xl font-black">Gaadhigaaga</h3>
+            <button onclick="toggleCart()" class="text-3xl hover:rotate-90 transition-transform">&times;</button>
+        </div>
+        <div id="cart-items" class="flex-grow p-8 space-y-4 overflow-y-auto">
+            <p id="empty-cart-msg" class="text-gray-400 text-center py-10 italic font-medium">Wali waxba kuma jiraan.</p>
+        </div>
+        <div class="p-8 border-t bg-gray-50 rounded-t-[3rem]">
+            <div class="flex justify-between font-black text-2xl mb-8">
+                <span class="text-gray-400">Total:</span>
+                <span id="cart-total" class="text-indigo-600">$0.00</span>
+            </div>
+            <button onclick="openPayment()" class="w-full bg-indigo-600 text-white py-5 rounded-[2rem] font-black text-lg hover:bg-indigo-700 shadow-2xl shadow-indigo-100 transition-all active:scale-95">DHAMMAYSTIR BIXINTA</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="fixed inset-0 bg-black/40 z-[70] hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white w-full max-w-md rounded-[3rem] overflow-hidden shadow-2xl animate-in zoom-in duration-300">
+            <div class="p-8 border-b flex justify-between items-center bg-gray-50/50">
+                <h3 class="font-black text-xl">Lacag Bixinta</h3>
+                <button onclick="closePayment()" class="text-2xl">&times;</button>
+            </div>
+            <div class="p-8 space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="setPayment('SAHAL', '252905419067')" class="payment-opt p-5 border-2 rounded-2xl hover:border-indigo-600 transition text-center group">
+                        <div class="font-black text-blue-600 group-hover:scale-110 transition">SAHAL</div>
+                        <div class="text-[10px] text-gray-400 font-bold">Golis</div>
+                    </button>
+                    <button onclick="setPayment('ZAAD', '0638328410')" class="payment-opt p-5 border-2 rounded-2xl hover:border-indigo-600 transition text-center group">
+                        <div class="font-black text-orange-500 group-hover:scale-110 transition">ZAAD</div>
+                        <div class="text-[10px] text-gray-400 font-bold">Telesom</div>
+                    </button>
+                    <button onclick="setPayment('SOLTECO', '0672071738')" class="payment-opt p-5 border-2 rounded-2xl hover:border-indigo-600 transition text-center group">
+                        <div class="font-black text-purple-600 group-hover:scale-110 transition">SOLTECO</div>
+                        <div class="text-[10px] text-gray-400 font-bold">Somtel</div>
+                    </button>
+                    <button onclick="setPayment('EVC+', '0905419067')" class="payment-opt p-5 border-2 rounded-2xl hover:border-indigo-600 transition text-center group">
+                        <div class="font-black text-green-600 group-hover:scale-110 transition">EVC+</div>
+                        <div class="text-[10px] text-gray-400 font-bold">Hormuud</div>
+                    </button>
+                </div>
+
+                <div id="payment-instructions" class="hidden space-y-5 bg-gray-900 text-white p-8 rounded-[2.5rem] shadow-2xl">
+                    <div class="text-center">
+                        <p class="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-1">Lambarka Shirkadda</p>
+                        <h4 id="target-number" class="text-3xl font-black tracking-widest text-white"></h4>
+                    </div>
+                    <div class="h-[1px] bg-white/10"></div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-gray-400">Total Due:</span>
+                        <span id="payment-amount" class="text-2xl font-black text-indigo-400"></span>
+                    </div>
+                    <input id="trans-id" type="text" placeholder="Geli Transaction ID (SMS)" class="w-full p-4 rounded-2xl bg-white/5 border border-white/10 focus:border-indigo-500 outline-none text-center font-bold text-white">
+                    <button onclick="confirmOrder()" class="w-full bg-indigo-500 text-white py-4 rounded-2xl font-black hover:bg-indigo-400 shadow-xl shadow-indigo-500/20 transition-all">XAQIIJI DALABKA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="success-screen" class="fixed inset-0 bg-white z-[100] hidden flex-col items-center justify-center p-8 text-center">
+        <div class="w-32 h-32 bg-green-50 text-green-500 rounded-full flex items-center justify-center text-5xl mb-8 animate-bounce">
+            <i class="fas fa-check"></i>
+        </div>
+        <h2 class="text-4xl font-black mb-4">Waad Mahadsantahay!</h2>
+        <p class="text-gray-400 text-lg max-w-sm mb-12">Dalabkaaga waa lala helay, xidhmadaadu waxay kugu soo dhici doontaa <strong>dhakhso</strong>.</p>
+        <button onclick="location.reload()" class="bg-indigo-600 text-white px-12 py-5 rounded-[2rem] font-black shadow-2xl hover:bg-indigo-700 transition-all">Ku Laabo Hoyga</button>
+    </div>
+
+    <script>
+        const products = [
+            // UNLIMITED
+            { id: 101, name: "Solteco 30-Saac Unlimited", price: 0.50, category: "SOLTECO", type: "unlimited", img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400" },
+            { id: 102, name: "Telesom 24-Saac Unlimited", price: 0.50, category: "TELESOM", type: "unlimited", img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400" },
+            { id: 103, name: "Golis 24-Saac Unlimited", price: 0.50, category: "GOLIS", type: "unlimited", img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400" },
+            { id: 104, name: "Special 25-Saac Unlimited", price: 0.54, category: "SOLTECO", type: "unlimited", img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400" },
+            
+            // SOLTECO CAADI
+            { id: 201, name: "Solteco 650 MB", price: 0.12, category: "SOLTECO", type: "caadi", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400" },
+            { id: 202, name: "Solteco 1.5 GB", price: 0.25, category: "SOLTECO", type: "caadi", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400" },
+            { id: 203, name: "Solteco 4.8 GB", price: 1.00, category: "SOLTECO", type: "caadi", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400" },
+
+            // GOLIS & TELESOM CAADI
+            { id: 301, name: "Golis 10 MB", price: 0.10, category: "GOLIS", type: "caadi", img: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=400" },
+            { id: 302, name: "Golis 500 MB", price: 0.25, category: "GOLIS", type: "caadi", img: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=400" },
+            { id: 303, name: "Telesom 500 MB", price: 0.25, category: "TELESOM", type: "caadi", img: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=400" },
+
+            // HORMUUD
+            { id: 401, name: "Hormuud 1GB High Speed", price: 0.50, category: "HORMUUD", type: "caadi", img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400" },
+            { id: 402, name: "Hormuud 10GB Monthly", price: 3.00, category: "HORMUUD", type: "caadi", img: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=400" },
+
+            // BUUGTA
+            { id: 1, name: "English Grammar Essential", price: 8.99, category: "BUUGTA", type: "book", img: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400" },
+            { id: 2, name: "Speak English Level 1", price: 5.50, category: "BUUGTA", type: "book", img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400" },
+            
+            // MACMACAAN
+            { id: 7, name: "Oreo Family Pack", price: 2.50, category: "MACMACAAN", type: "caadi", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400" },
+            { id: 8, name: "Mixed Luxury Nuts", price: 8.99, category: "MACMACAAN", type: "caadi", img: "https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=400" }
+        ];
+
+        let cart = [];
+
+        function renderProducts(cat = 'dhammaan', typeFilter = 'dhammaan') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            
+            let filtered = products;
+            if (cat !== 'dhammaan') filtered = filtered.filter(p => p.category === cat);
+            if (typeFilter !== 'dhammaan') filtered = filtered.filter(p => p.type === typeFilter);
+
+            filtered.forEach(p => {
+                const isUnlimited = p.type === 'unlimited';
+                grid.innerHTML += `
+                    <div class="bg-white rounded-[2.5rem] border border-gray-100 overflow-hidden shadow-sm product-card group">
+                        <div class="relative overflow-hidden h-40 bg-gray-50">
+                            <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] font-black text-indigo-600 shadow-sm uppercase">${p.category}</div>
+                            ${isUnlimited ? '<div class="absolute top-3 right-3 bg-indigo-600 text-white text-[8px] font-black px-3 py-1 rounded-full shadow-lg">UNLIMITED</div>' : ''}
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-gray-800 text-[11px] mb-3 h-8 line-clamp-2 leading-tight">${p.name}</h3>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xl font-black text-gray-900">$${p.price.toFixed(2)}</span>
+                                <button onclick="addToCart(${p.id})" class="bg-indigo-600 text-white w-10 h-10 rounded-2xl flex items-center justify-center hover:bg-indigo-700 transition active:scale-90 shadow-xl shadow-indigo-100">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(id) {
+            cart.push(products.find(x => x.id === id));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const total = cart.reduce((s, i) => s + i.price, 0);
+            document.getElementById('cart-total').innerText = `$${total.toFixed(2)}`;
+            document.getElementById('payment-amount').innerText = `$${total.toFixed(2)}`;
+            
+            const itemsDiv = document.getElementById('cart-items');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                itemsDiv.innerHTML = '';
+            } else {
+                emptyMsg.style.display = 'none';
+                itemsDiv.innerHTML = cart.map((i, idx) => `
+                    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-[2rem] border border-gray-100">
+                        <div class="flex-grow">
+                            <h4 class="text-[10px] font-black text-gray-800">${i.name}</h4>
+                            <p class="text-indigo-600 font-black text-xs">$${i.price.toFixed(2)}</p>
+                        </div>
+                        <button onclick="cart.splice(${idx},1);updateCartUI()" class="text-red-400 p-2 hover:bg-red-50 rounded-xl transition"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function filterCategory(c) { renderProducts(c); window.scrollTo({ top: 400, behavior: 'smooth' }); showPage('home'); }
+        function filterMain(type) { renderProducts('dhammaan', type); showPage('home'); }
+        function toggleCart() { document.getElementById('cart-sidebar').classList.toggle('translate-x-full'); }
+        
+        function showPage(p) {
+            const pages = ['home', 'about', 'contact'];
+            pages.forEach(page => {
+                document.getElementById('page-' + page).classList.add('hidden-page');
+            });
+            document.getElementById('page-' + p).classList.remove('hidden-page');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openPayment() {
+            if(cart.length === 0) return alert("Gaadhigu waa madhan yahay!");
+            toggleCart();
+            document.getElementById('payment-modal').classList.add('modal-active');
+        }
+
+        function closePayment() {
+            document.getElementById('payment-modal').classList.remove('modal-active');
+            document.getElementById('payment-instructions').classList.add('hidden');
+        }
+
+        function setPayment(method, number) {
+            document.querySelectorAll('.payment-opt').forEach(el => el.classList.remove('border-indigo-600', 'bg-indigo-50'));
+            event.currentTarget.classList.add('border-indigo-600', 'bg-indigo-50');
+            document.getElementById('payment-instructions').classList.remove('hidden');
+            document.getElementById('target-number').innerText = number;
+        }
+
+        function confirmOrder() {
+            if(!document.getElementById('trans-id').value) return alert("Geli Transaction ID");
+            document.getElementById('payment-modal').classList.remove('modal-active');
+            document.getElementById('success-screen').classList.remove('hidden');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
